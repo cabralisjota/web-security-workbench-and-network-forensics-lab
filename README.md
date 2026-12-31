@@ -1,4 +1,4 @@
-# Web Security Workbench
+# Web Security Workbench and Network Forensics Lab
 
 https://web-security-workbench-psv0.onrender.com/
 
@@ -7,6 +7,23 @@ https://web-security-workbench-psv0.onrender.com/
 ![Version](https://img.shields.io/badge/version-5.4-3b82f6) ![Status](https://img.shields.io/badge/status-local%20prototype-f59e0b) ![Platform](https://img.shields.io/badge/platform-Android%20%2F%20Termux-14b8a6)
 
 > **Project status:** Working local development prototype, **not** a production SaaS service or a validated commercial penetration-testing engine. Active vulnerability demonstrations run only against fictional localhost fixtures.
+
+
+## Network Forensics
+
+The original Network Forensics Lab has been
+consolidated into this repository.
+
+Capabilities include offline PCAP analysis,
+TCP/UDP inspection, HTTP extraction, network
+investigation, and experimental IDS detection.
+
+See [Network Forensics Documentation](forensics/README.md).
+
+The combined modules are under development.
+Full dashboard and evidence-engine integration
+remain future milestones.
+
 
 ## Overview
 
