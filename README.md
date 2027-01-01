@@ -4,7 +4,7 @@ https://web-security-workbench-psv0.onrender.com/
 
 **AI-assisted web and API security monitoring — a mobile-first cybersecurity prototype for small businesses.**
 
-![Version](https://img.shields.io/badge/version-5.4-3b82f6) ![Status](https://img.shields.io/badge/status-local%20prototype-f59e0b) ![Platform](https://img.shields.io/badge/platform-Android%20%2F%20Termux-14b8a6)
+![Version](https://img.shields.io/badge/version-6.2%2B-3b82f6) ![Status](https://img.shields.io/badge/status-local%20prototype-f59e0b) ![Platform](https://img.shields.io/badge/platform-Android%20%2F%20Termux-14b8a6)
 
 > **Project status:** Working local development prototype, **not** a production SaaS service or a validated commercial penetration-testing engine. Active vulnerability demonstrations run only against fictional localhost fixtures.
 
@@ -20,10 +20,18 @@ investigation, and experimental IDS detection.
 
 See [Network Forensics Documentation](forensics/README.md).
 
-The combined modules are under development.
-Full dashboard and evidence-engine integration
-remain future milestones.
+The public showcase includes a dedicated forensics section; local packet analysis and IDS remain separate from the static public interface. Full operational evidence-engine integration is pending.
 
+
+## Latest development milestones
+
+- **17 implemented training checks:** 10 API and 7 web modules, tested at varying levels in synthetic and authorized environments. Independent accuracy validation is pending.
+- **SQL injection:** 16-case OWASP Python development subset; passive HTTP 0/5 indications, cooperative application-side 5/5 indications and 0/11 false positives. Cooperative target access is required, and held-out validation is pending. No automatic vulnerability confirmations.
+- **Detection engineering:** evidence contracts, triage states, false-positive analysis, frozen regression baselines and remediation verification.
+- **Network forensics:** PCAP investigation, Python/Scapy packet analysis, experimental offline IDS v2.0 and incident documentation. Public showcase presents these capabilities without collecting traffic.
+- **Public showcase:** synthetic traffic map, clickable SQLi development evidence, and dedicated Network Forensics Lab section.
+
+See the [detailed technical roadmap](PRODUCT_READINESS.md) and [network forensics documentation](forensics/README.md).
 
 ## Overview
 
@@ -105,7 +113,7 @@ flowchart TD
 
 ## Running the existing Android / Termux installation
 
-This repository is a **source-code snapshot** of an existing v5.4 installation, not a self-contained public deployment package. It deliberately excludes customer databases, `.env` configuration files, API credentials, and operational reports. A clean deployment requires the project's base installation and incremental upgrades.
+This repository contains the v5.4 application baseline, later 6.x assessment modules and SQLi development source. It is not a self-contained public deployment package. It deliberately excludes customer databases, `.env` configuration files, API credentials, and operational reports. A clean deployment requires the project's base installation and incremental upgrades.
 
 For an installation that is already configured on the Android device:
 
@@ -119,7 +127,7 @@ curl -fsS http://127.0.0.1:18771/health
 bash ~/workbench-v5.4-install/start_v5_4.sh
 ```
 
-Open https://web-security-workbench-psv0.onrender.com/ **http://127.0.0.1:18771/** in the phone's browser and select **Explore demo — no sign-up**. The demo uses fictional websites, findings, and traffic; no real target is scanned.
+Open **http://127.0.0.1:18771/** in the phone's browser and select **Explore demo — no sign-up**. The demo uses fictional websites, findings, and traffic; no real target is scanned.
 
 ### Automated regression tests
 
@@ -142,6 +150,11 @@ Test results depend on the installed dependencies and the Android/Termux environ
 | `v5_traffic.py` | Authorized traffic CSV handling and map data |
 | `v5_ux.py`, `v5_4_ui.py` | Mobile layout and interaction enhancements |
 | `sql_copilot.py` | Earlier SQLi learning and AI-assisted analysis workflow |
+| `core/sqli/application_evidence.py` | Cooperative application-side indicator classification |
+| `core/sqli/channel_reporting.py` | Evidence channel separation and cooperation gating |
+| `core/sql_error_indicator.py` | Passive HTTP diagnostic recognition |
+| `forensics/` | Offline packet analysis, IDS and investigation documentation |
+| `render-showcase/` | Public static showcase |
 | `test_*.py` | Automated regression tests |
 
 ## Security and responsible use
@@ -153,14 +166,14 @@ Test results depend on the installed dependencies and the Android/Termux environ
 - Do not interpret a flagged traffic request or approximate IP location as proof of an attacker or compromise.
 - Do not submit sensitive customer content to third-party AI services without appropriate controls and permission.
 
-## Roadmap (not yet implemented)
+## Remaining roadmap
 
 - Secure cloud hosting, hardened authentication, tenant isolation, durable background jobs, and billing.
 - Customer-authorized website/WAF/API telemetry integrations and reliable scheduled notifications.
 - Validated, scope-controlled API authorization testing using customer-provided staging accounts.
-- Evidence-based SQLi and API testing benchmarks, false-positive measurement, and remediation retests.
+- Held-out SQLi and API evaluation, broader diagnostic coverage, accuracy measurement, and remediation retests.
 - Independent security review, privacy controls, and pilot customer validation.
 
 ## Repository purpose
 
-This private repository documents the development of a cybersecurity product concept and preserves a working source-code milestone. It is **not a turnkey service for protecting customer websites**. The goal is to evolve the prototype into a trustworthy, accessible security-monitoring product through testing, engineering, and real customer feedback.
+This public portfolio repository documents the development of a cybersecurity product concept and preserves a working source-code milestone. It is **not a turnkey service for protecting customer websites**. The goal is to evolve the prototype into a trustworthy, accessible security-monitoring product through testing, engineering, and real customer feedback.
