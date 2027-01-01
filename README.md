@@ -4,8 +4,33 @@ https://web-security-workbench-psv0.onrender.com/
 
 **AI-assisted web and API security monitoring — a mobile-first cybersecurity prototype for small businesses.**
 
-![Version](https://img.shields.io/badge/version-6.2%2B-3b82f6) ![Status](https://img.shields.io/badge/status-local%20prototype-f59e0b) ![Platform](https://img.shields.io/badge/platform-Android%20%2F%20Termux-14b8a6)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?logo=flask&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
+![Render](https://img.shields.io/badge/Render-000000?logo=render&logoColor=white)
 
+![OWASP](https://img.shields.io/badge/OWASP-Top%2010-blue)
+![Modules](https://img.shields.io/badge/Security%20Modules-17-green)
+![API Security](https://img.shields.io/badge/Security-API-blue)
+![SQL Injection](https://img.shields.io/badge/Detection-SQL%20Injection-purple)
+![Authorization](https://img.shields.io/badge/Testing-Authorization-blue)
+![Forensics](https://img.shields.io/badge/Network-Forensics-blue)
+![IDS](https://img.shields.io/badge/Detection-IDS-red)
+![HTTP](https://img.shields.io/badge/Analysis-HTTP%20Traffic-blue)
+![TLS](https://img.shields.io/badge/Protocol-HTTPS%20%2F%20TLS-green)
+
+![Wireshark](https://img.shields.io/badge/Wireshark-1679A7?logo=wireshark&logoColor=white)
+![Nmap](https://img.shields.io/badge/Nmap-Network%20Scanning-blue)
+![Linux](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black)
+![Android](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white)
+![Termux](https://img.shields.io/badge/Termux-000000)
+
+![Evidence](https://img.shields.io/badge/Evidence-JSON-green)
+![Validation](https://img.shields.io/badge/Validation-In%20Progress-orange)
+![Status](https://img.shields.io/badge/Status-Active%20Development-green)
+[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen)](https://web-security-workbench-psv0.onrender.com/)
 > **Project status:** Working local development prototype, **not** a production SaaS service or a validated commercial penetration-testing engine. Active vulnerability demonstrations run only against fictional localhost fixtures.
 
 
