@@ -1,150 +1,323 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#071421">
-  <meta name="description" content="Interactive, synthetic preview of Web Security Workbench and Network Forensics Lab: API security training, traffic intelligence, and owner-friendly reporting.">
-  <title>Web Security Workbench and Network Forensics Lab | Interactive Showcase</title>
-  <style>
-    :root{color-scheme:dark;--bg:#071421;--panel:#102338;--panel2:#142b43;--stroke:#294660;--text:#edf6ff;--muted:#a4bed1;--aqua:#65d7df;--blue:#7ba6ff;--violet:#ba9bff;--green:#7ae3bb;--amber:#ffc982;--red:#ff8c9c}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 75% 0%,#153353 0%,#071421 40%);color:var(--text);font-family:Inter,Roboto,"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.55}a{color:inherit}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
-    .wrap{width:min(1160px,calc(100% - 32px));margin:auto}.top{border-bottom:1px solid #29415b;background:#071421e8;position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;flex-wrap:wrap;padding:12px 0}.brand{display:flex;gap:11px;align-items:center;text-decoration:none;min-width:0}.logo{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,var(--aqua),var(--blue));color:#0b1b2a;font-size:26px;box-shadow:0 5px 22px #3bd7d733}.brand strong{display:block;line-height:1.1;font-size:17px}.brand small{color:var(--muted);font-size:11px}.nav{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}.nav button,.nav a{padding:9px 13px;border:1px solid transparent;border-radius:11px;background:transparent;color:#d6e8f8;text-decoration:none;white-space:nowrap}.nav button:hover,.nav a:hover,.nav button[aria-expanded=true]{background:#1b3853;border-color:#33516b}.dropdown{position:relative}.menu{display:none;position:absolute;right:0;top:calc(100% + 7px);width:min(280px,calc(100vw - 32px));background:#11263c;border:1px solid #395a74;border-radius:13px;box-shadow:0 15px 35px #0009;padding:7px;z-index:15}.menu.open{display:block}.menu a{display:block;padding:10px 12px;white-space:normal}.notice{margin:18px 0 0;padding:11px 15px;border:1px solid #355b65;background:#12303a;border-radius:12px;color:#c7f4ef;font-size:13px}
-    .hero{padding:30px 0 16px}.eyebrow{text-transform:uppercase;letter-spacing:.19em;color:#a7c7df;font-weight:800;font-size:11px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.1;letter-spacing:-.045em;margin:8px 0}.hero p{color:var(--muted);max-width:720px;margin:0}.pill{display:inline-block;border-radius:99px;padding:4px 10px;border:1px solid #34576b;background:#183448;color:#b9ecea;font-size:12px;font-weight:650}.hero .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
-    .grid{display:grid;grid-template-columns:1.65fr 1fr;gap:18px;margin-top:18px}.card{background:linear-gradient(145deg,#12273d,#0e2034);border:1px solid var(--stroke);border-radius:21px;box-shadow:0 14px 35px #0002;overflow:hidden}.pad{padding:22px}.card h2{font-size:21px;letter-spacing:-.02em;margin:0}.sub{color:var(--muted);font-size:13px}.flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.tabs{display:flex;gap:5px;padding:4px;border:1px solid #31526c;border-radius:12px;background:#0b1b2d}.tabs button{background:transparent;color:#b7cadd;border:0;border-radius:9px;padding:7px 11px;font-size:12px;font-weight:750}.tabs button{white-space:nowrap}.tabs button.active{background:#29516b;color:#e8ffff}
-    .map{position:relative;margin-top:14px;border-radius:15px;border:1px solid #31506b;background:radial-gradient(ellipse at 50% 50%,#163b54,#081d32);overflow:hidden}.map svg{display:block;width:100%;height:auto}.map .land{fill:#25546a;stroke:#3d7890;stroke-width:1.5;opacity:.86}.map .gridline{stroke:#3c6b81;stroke-width:.65;opacity:.27}.pin{cursor:pointer}.pin circle:first-child{fill:var(--aqua);stroke:#071421;stroke-width:3}.pin.flagged circle:first-child{fill:var(--amber)}.pin circle:last-child{fill:none;stroke:currentColor;stroke-width:1.8;opacity:.65}.pin:hover circle:first-child,.pin:focus circle:first-child{stroke:white}.mapnote{margin:9px 0 0;font-size:12px;color:#9eb8c9}.mapinfo{margin-top:12px;min-height:53px;padding:11px 13px;background:#0a1b2e;border:1px solid #2c4961;border-radius:12px;color:#d9ebf8;font-size:13px}.mapinfo strong{color:#a8f3ee}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.metric{padding:17px;border:1px solid #2b4962;background:#0c1d30;border-radius:14px}.metric strong{font-size:28px;letter-spacing:-.04em;display:block;line-height:1.2}.metric small{color:var(--muted);font-size:12px}.info{margin-top:14px;padding:14px;background:#102e39;border:1px solid #2d5b5f;border-radius:13px;color:#bcece5;font-size:13px}
-    .section{margin:24px 0 0}.sectionhead{margin-bottom:14px}.sectionhead h2{font-size:24px;letter-spacing:-.035em;margin:0}.sectionhead p{margin:2px 0 0;color:var(--muted)}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.action{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:11px 17px;background:linear-gradient(100deg,#63d7e0,#83a6ff);color:#071b2c;font-weight:800;text-decoration:none}.action.secondary{background:#24415d;color:#e9f5ff;border:1px solid #365f7c}.action:disabled{opacity:.6;cursor:wait}.mod{margin-top:10px;border:1px solid #31506a;border-radius:13px;background:#0b1e30;overflow:hidden}.mod button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 15px;color:var(--text);background:transparent;border:0;text-align:left;font-weight:750}.mod .body{display:none;padding:0 15px 14px;color:#b9cfe1;font-size:13px}.mod.open .body{display:block}.mod .chev{transition:transform .2s}.mod.open .chev{transform:rotate(180deg)}.modules{display:grid;grid-template-columns:1fr 1fr;gap:8px}.modules span{padding:7px 9px;background:#153148;border:1px solid #2b506c;border-radius:9px;font-size:12px}.progress{height:9px;background:#0a1b2d;border-radius:99px;overflow:hidden;margin:14px 0;display:none}.progress div{height:100%;background:linear-gradient(90deg,var(--aqua),var(--blue));width:0;transition:width .2s}.result{min-height:74px;border:1px solid #2b4963;border-radius:13px;background:#0a1c2d;padding:13px 15px;color:#c4d9e8;font-size:13px;margin-top:13px}.result strong{color:var(--green)}.footer{border-top:1px solid #29465f;margin-top:34px;padding:24px 0 42px;color:#94b1c6;font-size:13px}.footer a{color:#b9e7ff}
-    @media(max-width:800px){.grid,.two{grid-template-columns:1fr}.head{justify-content:center}.brand{width:100%;justify-content:center}.nav{width:100%;justify-content:center;position:relative}.dropdown{position:static}.menu{left:0;right:0;top:calc(100% + 5px);width:100%}.hero{padding-top:22px}.pad{padding:17px}}
-    @media(max-width:390px){.wrap{width:calc(100% - 24px)}.nav button,.nav a{padding:8px 10px;font-size:13px}.metrics{gap:8px}.metric{padding:12px}.metric strong{font-size:24px}.modules{grid-template-columns:1fr}.hero h1{font-size:30px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-   
-    #traffic{grid-template-columns:1fr}
-    .maptools{display:flex;align-items:center;gap:7px;margin-top:12px}
-    .maptools button{border:1px solid #31526c;background:#163149;color:var(--text);border-radius:9px;padding:7px 14px}
-    .maptools button:disabled{opacity:.45;cursor:default}
-    .pin{color:var(--aqua)}
-    .pin.flagged{color:var(--red)}
-    .pin circle:first-child{filter:drop-shadow(0 0 6px currentColor)}
-    .pin.flagged circle:first-child{fill:var(--red)}
-    .pin circle:last-child{transform-origin:center;transform-box:fill-box;animation:pinPulse 2.2s ease-out infinite}
-    @keyframes pinPulse{0%{transform:scale(.65);opacity:.95}100%{transform:scale(1.8);opacity:0}}
-    .sqli-detail{background:#153148;border:1px solid #2b506c;border-radius:9px;padding:7px 9px;font-size:12px}
-    .sqli-detail summary{cursor:pointer;font-weight:700;color:var(--aqua)}
-    .sqli-detail[open]{grid-column:1/-1;padding:14px}
-    .sqli-detail p{margin:8px 0;color:var(--muted)}
-    .evidence-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-top:10px}
-    .evidence-pair>div{border:1px solid var(--stroke);background:#0b1e30;border-radius:12px;padding:12px}
-    .evidence-pair strong{display:block;font-size:19px;color:var(--text)}
-    .forensics-details{margin:14px 0;padding:12px;border:1px solid var(--stroke);border-radius:12px;background:#0b1e30}
-    .forensics-details summary{cursor:pointer;font-weight:700;color:var(--aqua)}
-    @media(prefers-reduced-motion:reduce){.pin circle:last-child{animation:none}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071521">
+<meta name="description" content="Web Security Workbench and Network Forensics Lab: interactive synthetic traffic intelligence, API and web security training, forensic case studies and research evidence.">
+<title>Web Security Workbench and Network Forensics Lab | Interactive Showcase</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#071521;color:#edf5ff;font-family:Inter,system-ui,sans-serif}
+#workbench-hybrid{width:min(1200px,100%);margin:auto;padding:20px 16px}
+@media(max-width:640px){#workbench-hybrid{padding:0}#workbench-hybrid .wb-site{border-radius:0;border-left:0;border-right:0}}
+</style>
 </head>
 <body>
-<header class="top"><div class="wrap head">
-  <a class="brand" href="#overview"><span class="logo" aria-hidden="true">◇</span><span><strong>Web Security Workbench and Network Forensics Lab</strong><small>Security operations · interactive showcase</small></span></a>
-  <nav class="nav" aria-label="Main navigation">
-    <a href="#overview">Overview</a>
-    <div class="dropdown"><button type="button" class="dropbtn" aria-expanded="false" aria-controls="security-menu">Security ▾</button><div class="menu" id="security-menu"><a href="#security">API and web modules</a><a href="#training">Training preview</a></div></div>
-    <div class="dropdown"><button type="button" class="dropbtn" aria-expanded="false" aria-controls="insights-menu">Insights ▾</button><div class="menu" id="insights-menu"><a href="#traffic">Traffic map</a><a href="#forensics">Network Forensics Lab</a><a href="#about">Deployment notes</a></div></div>
-    <a href="https://github.com/cabralisjota/web-security-workbench-and-network-forensics-lab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-  </nav>
-</div></header>
-<main class="wrap" id="overview">
-  <div class="notice"><strong>PUBLIC DEMO · SYNTHETIC DATA ONLY</strong> — This is a front-end showcase, not a live scanner or customer portal. No credentials, traffic logs, or real targets are used.</div>
-  <div class="grid" id="traffic">
-    <section class="card pad" aria-labelledby="maptitle"><div class="flex"><div><h2 id="maptitle">Traffic intelligence</h2><div class="sub">Illustrative visitor and flagged-request locations</div></div><div class="tabs" role="group" aria-label="Map view"><button type="button" id="all" class="active" aria-pressed="true">All traffic</button><button type="button" id="visitors" aria-pressed="false">Visitors</button><button type="button" id="flagged" aria-pressed="false">Flagged</button></div></div>
-      <div class="maptools" role="group" aria-label="Map zoom">
-        <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
-        <button type="button" id="zoom-reset">Reset</button>
-        <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
-        <span id="zoom-level" class="sub" aria-live="polite">1×</span>
-      </div><div class="map"><svg id="traffic-svg" viewBox="0 0 1000 460" role="img" aria-label="Detailed geographic world map with selectable fictional traffic markers">
-        <defs><pattern id="grid" width="80" height="60" patternUnits="userSpaceOnUse"><path d="M80 0H0V60" fill="none" class="gridline"/></pattern></defs><rect width="1000" height="460" fill="url(#grid)"/>
-        <image href="world.svg" x="0" y="0" width="1000" height="460" />
-<g id="pins" aria-label="Map markers"></g>
-      </svg></div>
-      <div class="mapinfo" id="mapinfo" role="status">Select a marker to view its fictional traffic details.</div><p class="mapnote">IP geolocation is approximate. These points are invented for the demonstration and are not evidence of attacks.</p>
-    </section>
+<div id="workbench-hybrid">
+  <style>
+    #workbench-hybrid{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;color:#edf5ff;font-size:13px;line-height:1.5;--wb-bg:#071521;--wb-surface:#0c1e2c;--wb-raised:#112838;--wb-line:#243e4e;--wb-text:#edf5ff;--wb-muted:#9fb6c9;--wb-cyan:#65dce2;--wb-red:#ff8391;--wb-green:#83dba7;--wb-amber:#efc27a;--wb-map:#091f2d;--wb-land:#25495b;--wb-country:#396174}
+    #workbench-hybrid *{box-sizing:border-box}
+    #workbench-hybrid [hidden]{display:none!important}
+    #workbench-hybrid h1,#workbench-hybrid h2,#workbench-hybrid h3,#workbench-hybrid p{margin:0}
+    #workbench-hybrid h1{font-size:clamp(19px,2.6vw,26px);font-weight:650;letter-spacing:-.04em}
+    #workbench-hybrid h2{font-size:17px;font-weight:620;letter-spacing:-.025em}
+    #workbench-hybrid h3{font-size:14px;font-weight:620}
+    #workbench-hybrid small{font-size:11px;color:var(--wb-muted)}
+    #workbench-hybrid .wb-muted{color:var(--wb-muted)}
+    #workbench-hybrid .wb-site{background:var(--wb-bg);border:1px solid var(--wb-line);border-radius:16px;overflow:hidden}
+    #workbench-hybrid button,#workbench-hybrid a{font:inherit;color:inherit}
+    #workbench-hybrid button,#workbench-hybrid summary{cursor:pointer}
+    #workbench-hybrid button{cursor:inherit}
+    #workbench-hybrid a{text-decoration:none}
+    #workbench-hybrid button:focus-visible,#workbench-hybrid a:focus-visible,#workbench-hybrid summary:focus-visible{outline:2px solid var(--wb-cyan);outline-offset:3px}
+    #workbench-hybrid .wb-head{display:flex;align-items:center;justify-content:space-between;padding:17px 22px;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--wb-line)}
+    #workbench-hybrid .wb-brand{display:flex;align-items:center;gap:11px;min-width:0}
+    #workbench-hybrid .wb-brand-mark{display:grid;place-items:center;flex:none;width:40px;height:40px;background:linear-gradient(145deg,#70dce2,#699ff0);border-radius:10px;color:#092331;font-size:29px}
+    #workbench-hybrid .wb-brand strong{display:block;font-size:15px;font-weight:650;line-height:1.25}
+    #workbench-hybrid .wb-brand small{display:block;margin-top:3px;font-size:11px}
+    #workbench-hybrid .wb-header-link{font-size:12px;color:var(--wb-muted);white-space:nowrap}
+    #workbench-hybrid .wb-nav{display:flex;align-items:center;gap:18px;padding:0 22px;border-bottom:1px solid var(--wb-line);flex-wrap:wrap}
+    #workbench-hybrid .wb-nav button{border:0;border-bottom:2px solid transparent;background:none;padding:11px 0 10px;color:var(--wb-muted);white-space:nowrap}
+    #workbench-hybrid .wb-nav button[aria-selected=true]{color:var(--wb-cyan);border-bottom-color:var(--wb-cyan)}
+    #workbench-hybrid .wb-main{padding:21px 22px 22px}
+    #workbench-hybrid .wb-titlebar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+    #workbench-hybrid .wb-titlebar p{color:var(--wb-muted);margin-top:3px;font-size:12px}
+    #workbench-hybrid .wb-status{display:inline-flex;align-items:center;gap:7px;color:var(--wb-cyan);padding:5px 9px;border:1px solid #2a4d57;background:#102e38;border-radius:5px;font-size:11px;white-space:nowrap;letter-spacing:.025em}
+    #workbench-hybrid .wb-dot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--wb-cyan)}
+    #workbench-hybrid .wb-dot.red{background:var(--wb-red)}
+    #workbench-hybrid .wb-monitor{display:grid;grid-template-columns:minmax(0,1fr) minmax(222px,0.37fr);gap:13px;align-items:start}
+    #workbench-hybrid .wb-panel{border:1px solid var(--wb-line);border-radius:11px;background:var(--wb-surface);min-width:0}
+    #workbench-hybrid .wb-map-panel{padding:11px}
+    #workbench-hybrid .wb-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+    #workbench-hybrid .wb-filter{display:flex;gap:2px;background:#081a25;border:1px solid var(--wb-line);border-radius:7px;padding:3px}
+    #workbench-hybrid .wb-filter button,#workbench-hybrid .wb-zoom button{border:0;border-radius:5px;background:transparent;padding:6px 10px;min-height:31px;font-size:12px;color:var(--wb-muted)}
+    #workbench-hybrid .wb-filter button[aria-pressed=true]{background:#22515a;color:#f0feff}
+    #workbench-hybrid .wb-zoom{display:flex;gap:3px}
+    #workbench-hybrid .wb-zoom button{border:1px solid var(--wb-line);min-width:31px;padding:4px 6px;color:var(--wb-text)}
+    #workbench-hybrid .wb-map-frame{position:relative;aspect-ratio:1000/460;overflow:hidden;background:var(--wb-map);border-radius:7px;touch-action:pan-y}
+    #workbench-hybrid .wb-map-layer{position:absolute;inset:0;transform-origin:center;will-change:transform;transition:transform .18s ease}
+    #workbench-hybrid .wb-geo{width:100%;height:100%;display:block;fill:var(--wb-land);stroke:var(--wb-country);stroke-width:.65}
+    #workbench-hybrid .wb-pins{position:absolute;inset:0}
+    #workbench-hybrid .wb-pin{position:absolute;transform:translate(-50%,-50%);border:none;background:none;width:25px;height:25px;padding:0;display:flex;align-items:center;justify-content:center;gap:2px;border-radius:50%}
+    #workbench-hybrid .wb-pin i{display:block;width:8px;height:8px;flex:none;border-radius:50%;background:var(--wb-cyan);color:var(--wb-cyan);border:1px solid #0a2a38;box-shadow:0 0 6px currentColor;animation:wb-hybrid-pulse 2.5s ease-out infinite}
+    #workbench-hybrid .wb-pin i.red{background:var(--wb-red);color:var(--wb-red);animation-delay:.8s}
+    #workbench-hybrid .wb-pin.selected{outline:1px solid #e5f5fa;z-index:4}
+    @keyframes wb-hybrid-pulse{0%,100%{box-shadow:0 0 7px currentColor,0 0 0 1px transparent}45%{box-shadow:0 0 9px currentColor,0 0 0 5px color-mix(in srgb,currentColor 28%,transparent)}}
+    @media(prefers-reduced-motion:reduce){#workbench-hybrid .wb-pin i{animation:none}#workbench-hybrid .wb-map-layer{transition:none}}
+    #workbench-hybrid .wb-map-legend{display:flex;align-items:center;justify-content:flex-start;gap:9px 15px;flex-wrap:wrap;color:var(--wb-muted);font-size:11px;margin-top:10px}
+    #workbench-hybrid .wb-map-legend span{display:flex;gap:6px;align-items:center}
+    #workbench-hybrid .wb-map-detail{min-height:38px;margin-top:9px;padding:9px 10px;background:#102b39;border-radius:6px;color:#c3dbe7;font-size:12px}
+    #workbench-hybrid .wb-queue{padding:11px 12px}
+    #workbench-hybrid .wb-queue-title{display:flex;justify-content:space-between;align-items:baseline;gap:5px;margin-bottom:5px}
+    #workbench-hybrid .wb-queue-title small{color:var(--wb-red)}
+    #workbench-hybrid .wb-queue-list{display:grid}
+    #workbench-hybrid .wb-event{display:flex;align-items:center;gap:9px;text-align:left;padding:9px 1px;background:none;border:none;border-bottom:1px solid var(--wb-line);min-width:0}
+    #workbench-hybrid .wb-event:hover{background:#102a39}
+    #workbench-hybrid .wb-event[aria-pressed=true]{background:#1a3341}
+    #workbench-hybrid .wb-event span:nth-child(2){flex:1;min-width:0}
+    #workbench-hybrid .wb-event b{display:block;font-size:12px;font-weight:560;line-height:1.3}
+    #workbench-hybrid .wb-event small{display:block;line-height:1.45}
+    #workbench-hybrid .wb-event .wb-count{font-size:12px;color:var(--wb-muted);margin-left:auto;font-variant-numeric:tabular-nums}
+    #workbench-hybrid .wb-queue-toggle{display:none;color:var(--wb-cyan);background:none;border:0;padding:9px 0 3px;font-size:12px;text-align:left}
+    #workbench-hybrid .wb-queue-note{display:block;padding-top:8px;font-size:11px;color:var(--wb-muted)}
+    #workbench-hybrid .wb-section-line{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:23px 0 10px}
+    #workbench-hybrid .wb-explore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    #workbench-hybrid .wb-jump{min-width:0;text-align:left;display:flex;align-items:flex-start;gap:10px;padding:13px;border:1px solid var(--wb-line);background:var(--wb-surface);border-radius:9px}
+    #workbench-hybrid .wb-jump:hover{background:var(--wb-raised)}
+    #workbench-hybrid .wb-icon{flex:none;display:grid;place-items:center;border:1px solid #2c4f5e;border-radius:8px;color:var(--wb-cyan);width:32px;height:32px;font-size:12px;background:#102b39}
+    #workbench-hybrid .wb-jump b{display:block;font-size:13px;font-weight:600}
+    #workbench-hybrid .wb-jump small{display:block;margin-top:3px;line-height:1.45}
+    #workbench-hybrid .wb-jump .wb-arr{margin-left:auto;color:var(--wb-muted)}
+    #workbench-hybrid .wb-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;color:var(--wb-muted);gap:6px;padding:12px 22px;border-top:1px solid var(--wb-line);font-size:11px}
+    #workbench-hybrid .wb-dev{color:var(--wb-amber)}
+    #workbench-hybrid .wb-module-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+    #workbench-hybrid .wb-group{padding:13px}
+    #workbench-hybrid .wb-group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+    #workbench-hybrid .wb-module{border-top:1px solid var(--wb-line);margin:0}
+    #workbench-hybrid .wb-module summary{list-style:none;display:flex;align-items:center;gap:8px;justify-content:space-between;padding:12px 2px;min-height:42px}
+    #workbench-hybrid summary::-webkit-details-marker{display:none}
+    #workbench-hybrid .wb-module summary::after{content:'+';font-size:16px;color:var(--wb-muted);font-weight:400}
+    #workbench-hybrid .wb-module[open] summary::after{content:'−';color:var(--wb-cyan)}
+    #workbench-hybrid .wb-module[open] summary{color:var(--wb-cyan)}
+    #workbench-hybrid .wb-module-body{padding:0 2px 13px;font-size:12px;color:var(--wb-muted)}
+    #workbench-hybrid .wb-module-body p+p{margin-top:8px}
+    #workbench-hybrid .wb-evidence-box{background:#102b39;border-radius:7px;padding:11px;margin:8px 0}
+    #workbench-hybrid .wb-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:9px}
+    #workbench-hybrid .wb-metrics strong{font-size:25px;display:block;font-weight:630;letter-spacing:-.04em;color:var(--wb-text)}
+    #workbench-hybrid .wb-metrics small{display:block}
+    #workbench-hybrid .wb-case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    #workbench-hybrid .wb-case{padding:15px}
+    #workbench-hybrid .wb-case h2{margin:4px 0 5px}
+    #workbench-hybrid .wb-case p{color:var(--wb-muted);font-size:12px}
+    #workbench-hybrid .wb-case-details{border-top:1px solid var(--wb-line);padding-top:9px;margin-top:11px}
+    #workbench-hybrid .wb-case-details summary{color:var(--wb-cyan)}
+    #workbench-hybrid .wb-case-details p{margin:8px 0}
+    #workbench-hybrid .wb-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+    #workbench-hybrid .wb-chips span{border-radius:5px;border:1px solid var(--wb-line);padding:4px 7px;font-size:11px;color:#c8deeb}
+    #workbench-hybrid .wb-timeline{padding:14px 16px}
+    #workbench-hybrid .wb-step{display:grid;grid-template-columns:12px minmax(0,1fr);gap:10px;position:relative;padding:14px 0;border-top:1px solid var(--wb-line)}
+    #workbench-hybrid .wb-step:first-child{border:0;padding-top:5px}
+    #workbench-hybrid .wb-step i{margin-top:6px;width:9px;height:9px;border-radius:50%;background:var(--wb-green)}
+    #workbench-hybrid .wb-step.pending i{background:var(--wb-amber)}
+    #workbench-hybrid .wb-step p{color:var(--wb-muted);font-size:12px;margin-top:3px}
+    #workbench-hybrid .wb-inline{border:1px solid var(--wb-line);border-radius:6px;background:#173644;color:var(--wb-text);padding:8px 11px;margin-top:9px}
+    #workbench-hybrid .wb-research-cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
+    #workbench-hybrid .wb-research-side{padding:15px}
+    #workbench-hybrid .wb-research-side p{margin:8px 0;color:var(--wb-muted);font-size:12px}
+    #workbench-hybrid .wb-meta{font-size:11px;color:var(--wb-muted)}
+    #workbench-hybrid .wb-evidence-link{color:var(--wb-cyan);text-decoration:underline;text-underline-offset:3px}
+    #workbench-hybrid .wb-training{padding:15px;margin-top:16px;scroll-margin-top:12px}
+    #workbench-hybrid .wb-training .wb-titlebar{margin-bottom:8px}
+    #workbench-hybrid .wb-training .wb-titlebar .wb-inline{margin:0}
+    #workbench-hybrid .wb-training-progress{height:6px;background:#0a1822;border-radius:6px;overflow:hidden;margin:10px 0}
+    #workbench-hybrid .wb-training-progress>div{height:100%;width:0;background:var(--wb-cyan);transition:width .15s}
+    #workbench-hybrid button:disabled{opacity:.55;cursor:default}
+    @media(max-width:780px){#workbench-hybrid .wb-monitor{grid-template-columns:1fr}#workbench-hybrid .wb-queue-list{grid-template-columns:1fr 1fr;gap:0 12px}#workbench-hybrid .wb-head{padding:13px 15px}#workbench-hybrid .wb-nav{padding:0 15px}#workbench-hybrid .wb-main{padding:16px 15px}#workbench-hybrid .wb-bottom{padding:12px 15px}}
+    @media(max-width:550px){#workbench-hybrid .wb-head{gap:10px}#workbench-hybrid .wb-brand strong{font-size:13px}#workbench-hybrid .wb-brand-mark{width:32px;height:32px}#workbench-hybrid .wb-nav{gap:14px;justify-content:space-between;font-size:12px}#workbench-hybrid .wb-nav button{padding:10px 0}#workbench-hybrid .wb-main{padding:14px 11px}#workbench-hybrid .wb-map-panel{padding:8px}#workbench-hybrid .wb-titlebar{gap:6px}#workbench-hybrid .wb-filter button{padding:6px 7px}#workbench-hybrid .wb-map-frame{aspect-ratio:1000/460}#workbench-hybrid .wb-geo{height:100%;width:100%;object-fit:fill}#workbench-hybrid .wb-map-layer{inset:0;display:block}#workbench-hybrid .wb-explore,#workbench-hybrid .wb-module-columns,#workbench-hybrid .wb-case-grid,#workbench-hybrid .wb-research-cols{grid-template-columns:1fr}#workbench-hybrid .wb-queue-list{grid-template-columns:1fr}#workbench-hybrid .wb-jump{padding:11px}#workbench-hybrid .wb-queue{padding:10px}#workbench-hybrid .wb-pin{width:23px;height:23px}#workbench-hybrid .wb-pin i{width:7px;height:7px}#workbench-hybrid .wb-header-link{font-size:11px}#workbench-hybrid .wb-event{padding:10px 1px}#workbench-hybrid .wb-queue-list:not(.expanded) .wb-event:nth-child(n+4){display:none}#workbench-hybrid .wb-queue-toggle{display:block;min-height:42px}}
+    @media(pointer:coarse){#workbench-hybrid .wb-nav button,#workbench-hybrid .wb-filter button,#workbench-hybrid .wb-zoom button{min-height:40px}#workbench-hybrid .wb-event{min-height:46px}}
+  </style>
+  <div class="wb-site">
+    <header class="wb-head">
+      <div class="wb-brand"><span class="wb-brand-mark" aria-hidden="true">◇</span><div><strong>Web Security Workbench</strong><small>and Network Forensics Lab</small></div></div>
+      <a class="wb-header-link" href="https://github.com/cabralisjota/web-security-workbench-and-network-forensics-lab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </header>
+    <nav class="wb-nav" role="tablist" aria-label="Workbench">
+      <button type="button" role="tab" id="wbh-tab-overview" aria-selected="true" aria-controls="wbh-overview" data-page="overview">Overview</button>
+      <button type="button" role="tab" id="wbh-tab-security" aria-selected="false" aria-controls="wbh-security" data-page="security">Security</button>
+      <button type="button" role="tab" id="wbh-tab-forensics" aria-selected="false" aria-controls="wbh-forensics" data-page="forensics">Forensics</button>
+      <button type="button" role="tab" id="wbh-tab-evidence" aria-selected="false" aria-controls="wbh-evidence" data-page="evidence">Evidence</button>
+    </nav>
+    <main class="wb-main">
+      <section role="tabpanel" id="wbh-overview" aria-labelledby="wbh-tab-overview" data-screen="overview">
+        <div class="wb-titlebar"><div><h1>Global traffic intelligence</h1><p>Illustrative request locations and potential security flags.</p></div><span class="wb-status"><i class="wb-dot"></i> SYNTHETIC DEMO · NOT LIVE</span></div>
+        <div class="wb-monitor">
+          <section class="wb-panel wb-map-panel" aria-label="Interactive world traffic map">
+            <div class="wb-toolbar">
+              <div class="wb-filter" aria-label="Traffic filter"><button type="button" data-kind="all" aria-pressed="true">All traffic</button><button type="button" data-kind="visitors" aria-pressed="false">Visitors</button><button type="button" data-kind="flagged" aria-pressed="false">Flagged</button></div>
+              <div class="wb-zoom" aria-label="Map zoom"><button type="button" data-zoom="-1" aria-label="Zoom out">−</button><button type="button" data-zoom="reset" aria-label="Reset map zoom">1×</button><button type="button" data-zoom="1" aria-label="Zoom in">+</button></div>
+            </div>
+            <div class="wb-map-frame"><div class="wb-map-layer"><svg class="wb-geo" viewBox="0 0 1000 460" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><image href="world.svg" x="0" y="0" width="1000" height="460"/></svg><div class="wb-pins"></div></div></div>
+            <div class="wb-map-legend"><span><i class="wb-dot"></i>10 visitor locations</span><span><i class="wb-dot red"></i>7 flagged locations</span><span>13 unique locations</span></div>
+            <div class="wb-map-detail" aria-live="polite">Select a glowing point or a potential flag to inspect the sample request details.</div>
+          </section>
+          <aside class="wb-panel wb-queue" aria-label="Potential security flags">
+            <div class="wb-queue-title"><h2>Potential flags</h2><small>7 locations</small></div>
+            <div class="wb-queue-list" id="wbh-queue-list"></div>
+            <button type="button" class="wb-queue-toggle" aria-expanded="false" aria-controls="wbh-queue-list">Show all 7 flagged locations ↓</button>
+            <span class="wb-queue-note">Sample alerts, not confirmed attacks. Locations are illustrative.</span>
+          </aside>
+        </div>
+        <div class="wb-section-line"><h2>Explore the workbench</h2><small>Training &amp; investigation</small></div>
+        <div class="wb-explore">
+          <button type="button" class="wb-jump" data-go="security"><span class="wb-icon" aria-hidden="true">API</span><span><b>Security modules</b><small>17 checks · 10 API, 7 web</small></span><span class="wb-arr">→</span></button>
+          <button type="button" class="wb-jump" data-go="forensics"><span class="wb-icon" aria-hidden="true">PC</span><span><b>Network forensics</b><small>Packet capture · IDS · case studies</small></span><span class="wb-arr">→</span></button>
+          <button type="button" class="wb-jump" data-go="evidence"><span class="wb-icon" aria-hidden="true">↗</span><span><b>Research &amp; roadmap</b><small>Benchmarks · results · limitations</small></span><span class="wb-arr">→</span></button>
+        </div>
+      </section>
+      <section role="tabpanel" id="wbh-security" aria-labelledby="wbh-tab-security" data-screen="security" hidden>
+        <div class="wb-titlebar"><div><h1>Security modules</h1><p>Open a module to inspect its scope and evidence.</p></div><span class="wb-status">17 IMPLEMENTED · VALIDATION IN PROGRESS</span></div>
+        <div class="wb-module-columns">
+          <section class="wb-panel wb-group"><div class="wb-group-head"><h2>API security</h2><small>10 modules</small></div>
+            <details class="wb-module" id="wbh-sqli"><summary>SQL injection (CWE-89)</summary><div class="wb-module-body"><p>Error-based diagnostic recognition and a separate cooperative application-side evidence channel.</p><div class="wb-evidence-box"><div class="wb-metrics"><div><strong>0/5</strong><small>Passive HTTP recall</small></div><div><strong>5/5</strong><small>Cooperative diagnoses</small></div></div><p>OWASP Python development subset: 16 cases; 0/11 false positives for the cooperative channel. Nominal 95% recall interval: 47.82–100%.</p><p>Cooperation required. No automatic confirmations. Held-out validation pending. Absence of an exception is not evidence of safety.</p></div><p>Other five methods: not measured against OWASP. Passive supplementary recall: 10.53% (2/19), under different collection conditions.</p><p><a class="wb-evidence-link" href="https://github.com/cabralisjota/web-security-workbench-and-network-forensics-lab/blob/main/PRODUCT_READINESS.md">SQLi research and limitations ↗</a></p></div></details>
+            <details class="wb-module"><summary>BOLA · Object-level authorization</summary><div class="wb-module-body">Object ownership and access-control checks. Independent accuracy validation pending.</div></details>
+            <details class="wb-module"><summary>BFLA · Function-level authorization</summary><div class="wb-module-body">Role and privilege boundaries in API functions. Independent accuracy validation pending.</div></details>
+            <details class="wb-module"><summary>Mass assignment</summary><div class="wb-module-body">Object property authorization and unexpected writable fields.</div></details>
+            <details class="wb-module"><summary>Expired tokens</summary><div class="wb-module-body">Authentication token expiration and access rejection behavior.</div></details>
+            <details class="wb-module"><summary>SSRF</summary><div class="wb-module-body">Server-side request forgery training checks.</div></details>
+            <details class="wb-module"><summary>Rate limiting</summary><div class="wb-module-body">Resource consumption and request throttling behavior.</div></details>
+            <details class="wb-module"><summary>Business logic</summary><div class="wb-module-body">Workflow and business-rule boundary checks.</div></details>
+            <details class="wb-module"><summary>Data exposure</summary><div class="wb-module-body">Unnecessary sensitive fields and response disclosure.</div></details>
+            <details class="wb-module"><summary>API inventory</summary><div class="wb-module-body">Endpoint inventory and documentation of coverage gaps.</div></details>
+          </section>
+          <section class="wb-panel wb-group"><div class="wb-group-head"><h2>Web security</h2><small>7 modules</small></div>
+            <details class="wb-module"><summary>HTML injection indicator</summary><div class="wb-module-body">Output encoding and untrusted HTML context; broader detection accuracy is not established.</div></details>
+            <details class="wb-module"><summary>CSRF</summary><div class="wb-module-body">Request authenticity and anti-CSRF controls.</div></details>
+            <details class="wb-module"><summary>Session management</summary><div class="wb-module-body">Session expiry and authentication state handling.</div></details>
+            <details class="wb-module"><summary>File upload</summary><div class="wb-module-body">File validation and upload policy boundaries.</div></details>
+            <details class="wb-module"><summary>Path traversal</summary><div class="wb-module-body">File path handling and authorized resource boundaries.</div></details>
+            <details class="wb-module"><summary>Password reset</summary><div class="wb-module-body">Account recovery and reset-token controls.</div></details>
+            <details class="wb-module"><summary>Browser security headers</summary><div class="wb-module-body">Browser-side protective HTTP response header assessment.</div></details>
+          </section>
+        </div>
+        <p class="wb-meta" style="margin-top:12px">Training modules with varied test coverage; none independently validated for generalized detection accuracy.</p>
+<section class="wb-panel wb-training" id="training">
+ <div class="wb-titlebar"><div><h2>Controlled lab walkthrough</h2><p>Synthetic BOLA, SQLi and CSRF examples — no live security tests are performed.</p></div><button type="button" class="wb-inline" id="run">Preview sample results</button></div>
+ <div class="wb-training-progress" id="progress" aria-hidden="true" hidden><div id="bar"></div></div>
+ <div class="wb-map-detail" id="result" role="status">Press the button to display a fictional before-and-after assessment summary.</div>
+</section>
+      </section>
+      <section role="tabpanel" id="wbh-forensics" aria-labelledby="wbh-tab-forensics" data-screen="forensics" hidden>
+        <div class="wb-titlebar"><div><h1>Network forensics lab</h1><p>Offline packet analysis, detection engineering and documented investigations.</p></div><span class="wb-status">CONTROLLED LAB</span></div>
+        <div class="wb-case-grid">
+          <article class="wb-panel wb-case"><small>NF-001 · SIMULATED CASE</small><h2>Reconnaissance investigation</h2><p>Analyze controlled network observations and document indicators for analyst review.</p><div class="wb-chips"><span>Network telemetry</span><span>Reconnaissance</span><span>Investigation</span></div><details class="wb-case-details"><summary>Case scope</summary><p>Training case: 10 destination ports observed in 9 seconds. Threshold-based alerting requires analyst interpretation; no real-world attack attribution.</p></details></article>
+          <article class="wb-panel wb-case"><small>NF-002 · PACKET ANALYSIS</small><h2>HTTP traffic investigation</h2><p>Inspect PCAP, TCP/UDP conversations, HTTP message starts and basic stream reassembly using Python and Scapy.</p><div class="wb-chips"><span>43 packets</span><span>41 TCP</span><span>2 conversations</span><span>5 HTTP starts</span></div><details class="wb-case-details"><summary>Investigation evidence</summary><p>TCP traffic and HTTP message analysis from the controlled capture. Packet counts describe this capture, not general network coverage or a confirmed compromise.</p></details></article>
+          <article class="wb-panel wb-case"><small>DETECTION ENGINEERING</small><h2>IDS v2.0</h2><p>Offline rule-based detection with reproducible synthetic scenarios.</p><div class="wb-chips"><span>5 detection rules</span><span>7 synthetic scenarios</span></div><details class="wb-case-details"><summary>Coverage &amp; limitations</summary><p>Offline detection of suspicious scan patterns, SYN bursts and TCP flag anomalies. Controlled input and rule evaluation, not a production sensor or independently validated IDS.</p></details></article>
+          <article class="wb-panel wb-case"><small>INVESTIGATION WORKFLOW</small><h2>Evidence and reporting</h2><p>Capture analysis, protocol identification, indicators, triage and technical case documentation.</p><div class="wb-chips"><span>PCAP</span><span>TCP/IP</span><span>HTTP</span><span>Analyst review</span></div><p style="margin-top:11px"><a class="wb-evidence-link" href="https://github.com/cabralisjota/web-security-workbench-and-network-forensics-lab/tree/main/forensics">Explore forensics source ↗</a></p></article>
+        </div><p class="wb-meta" style="margin-top:12px">The public showcase does not collect live packets or execute the IDS. Actual analysis runs locally on authorized captures.</p>
+      </section>
+      <section role="tabpanel" id="wbh-evidence" aria-labelledby="wbh-tab-evidence" data-screen="evidence" hidden>
+        <div class="wb-titlebar"><div><h1>Research &amp; development roadmap</h1><p>Technical evidence, test coverage and remaining milestones.</p></div><span class="wb-status">DEVELOPMENT PROTOTYPE</span></div>
+        <div class="wb-research-cols">
+          <section class="wb-panel wb-timeline"><div class="wb-step"><i></i><div><h3>Security module implementation</h3><p>17 implemented training modules across API authorization, authentication, input validation and browser security.</p></div></div><div class="wb-step"><i></i><div><h3>Reproducible benchmark &amp; evidence reporting</h3><p>Frozen development regression, contextual safeguard correction, OWASP development subset and separated evidence channels.</p><button type="button" class="wb-inline" data-open-sqli>Review SQLi evidence →</button></div></div><div class="wb-step"><i></i><div><h3>Forensics and detection engineering</h3><p>Controlled case studies, offline IDS rules, packet inspection and analyst-oriented reporting.</p></div></div><div class="wb-step pending"><i></i><div><h3>Independent held-out validation</h3><p>Fresh benchmark cases, defensible ground truth, precision, recall and documented blind spots. Pending.</p></div></div><div class="wb-step pending"><i></i><div><h3>Authorized telemetry &amp; SIEM integration</h3><p>Future: authenticated log ingestion, normalized security events and correlation with a shared SIEM. Not connected.</p></div></div></section>
+          <aside class="wb-panel wb-research-side"><h2>Project scope</h2><p>Application security training and controlled network forensic research. Development results do not establish production-grade accuracy.</p><p>The local Termux project includes a unified dashboard, 17 localhost-only training checks, bounded read-only HTTPS observations for verified domains, optional Gemini explanations, scheduling and reports.</p><p>Production hosting would require hardened authentication, tenant isolation, reliable storage, scheduled workers, authorization boundaries and independent testing.</p><div class="wb-chips"><span>OWASP</span><span>CWE</span><span>Regression testing</span><span>Evidence integrity</span><span>TCP/IP</span><span>Detection engineering</span><span>Security reporting</span></div><p><b class="wb-dev">Pending:</b> independent accuracy validation, broader coverage and authorized live telemetry.</p><a class="wb-header-link" href="https://github.com/cabralisjota/web-security-workbench-and-network-forensics-lab" target="_blank" rel="noopener noreferrer">View source and documentation ↗</a><p><a class="wb-evidence-link" href="https://github.com/cabralisjota/web-security-workbench-and-network-forensics-lab/blob/main/PRODUCT_READINESS.md">Read the technical roadmap ↗</a></p></aside>
+        </div>
+      </section>
+    </main>
+    <footer class="wb-bottom"><span>Synthetic map · No live scanner, traffic collection or customer portal</span><span>Independent accuracy validation: <span class="wb-dev">Pending</span></span></footer>
   </div>
-  <section class="section" id="security"><div class="sectionhead"><h2>Security modules</h2><p>Expand one category at a time to explore the existing training coverage.</p></div><div class="two"><div class="card pad"><div class="flex"><h2>API security</h2><span class="pill">10 modules</span></div><div class="mod" id="api-mod"><button type="button" class="modbtn" aria-expanded="false">View API checks <span class="chev">⌄</span></button><div class="body"><div class="modules"><span>BOLA / object authorization</span><span>BFLA / role permissions</span><span>Mass assignment</span><span>Expired tokens</span><details class="sqli-detail">
-      <summary>SQL injection</summary>
-      <div class="evidence-pair">
-        <div><strong>0/5</strong>Passive HTTP indications on vulnerable OWASP development cases.</div>
-        <div><strong>5/5</strong>Cooperative application-side indications; 0/11 false positives.</div>
-      </div>
-      <p>16-case OWASP Python development subset. The cooperative classifier requires authorized server-side evidence; held-out validation is pending. No automatic vulnerability confirmations.</p>
-      <p>No indication is not proof of safety. Other five methods remain unmeasured against OWASP.</p>
-      <a href="https://github.com/cabralisjota/web-security-workbench-and-network-forensics-lab/blob/main/PRODUCT_READINESS.md">SQLi research and limitations</a>
-    </details><span>SSRF</span><span>Rate limiting</span><span>Business logic</span><span>Data exposure</span><span>API inventory</span></div></div></div></div><div class="card pad"><div class="flex"><h2>Web security</h2><span class="pill">7 modules</span></div><div class="mod" id="web-mod"><button type="button" class="modbtn" aria-expanded="false">View web checks <span class="chev">⌄</span></button><div class="body"><div class="modules"><span>HTML injection indicator</span><span>CSRF</span><span>Session expiration</span><span>File upload policy</span><span>Path traversal</span><span>Password reset</span><span>Security headers</span></div></div></div></div></div></section>
-  <section class="section" id="training"><div class="sectionhead"><h2>Training results preview</h2><p>See how a client-friendly result could appear without a page reload.</p></div><div class="card pad"><div class="flex"><div><h2>Controlled lab walkthrough</h2><div class="sub">Synthetic BOLA, SQLi, and CSRF examples — no HTTP security tests are performed here.</div></div><button class="action" id="run" type="button">Preview sample results</button></div><div class="progress" id="progress" aria-hidden="true"><div id="bar"></div></div><div class="result" id="result" role="status">Press the button to display a fictional before-and-after assessment summary.</div></div></section>
-  <section class="section" id="forensics">
-    <div class="sectionhead"><h2>Network Forensics Lab</h2><p>Offline packet investigation and detection engineering.</p></div>
-    <div class="two">
-      <div class="card pad"><h2>Packet analysis</h2>
-        <p class="sub">PCAP inspection, TCP/UDP conversations, HTTP extraction, basic stream reassembly, and forensic reporting using Python and Scapy.</p>
-        <details class="forensics-details"><summary>NF-002 · HTTP traffic investigation</summary><p>Recorded training sample: 43 packets, 41 TCP packets, 2 TCP conversations, and 5 HTTP message starts.</p><p class="sub">Training evidence, not a confirmed compromise.</p></details>
-      </div>
-      <div class="card pad"><h2>Experimental IDS v2.0</h2>
-        <p class="sub">Offline detection of suspicious scan patterns, SYN bursts and TCP flag anomalies. Seven synthetic test scenarios cover five rules and ordering/normal-traffic cases.</p>
-        <details class="forensics-details"><summary>NF-001 · Simulated reconnaissance</summary><p>Training case: 10 destination ports observed in 9 seconds. Threshold-based alerting requires analyst interpretation.</p></details>
-        <a class="action secondary" href="https://github.com/cabralisjota/web-security-workbench-and-network-forensics-lab/tree/main/forensics">Explore forensics source</a>
-      </div>
-    </div>
-    <p class="mapnote">The showcase does not collect live packets or execute the IDS. Actual analysis runs locally on authorized captures.</p>
-  </section>
-  <section class="section" id="about"><div class="two"><div class="card pad"><h2>What exists today</h2><p class="sub">The local Termux project includes a unified dashboard, 17 localhost-only training checks, bounded read-only HTTPS observations for verified domains, optional Gemini explanations, scheduling, and reports.</p><a class="action secondary" href="https://github.com/cabralisjota/web-security-workbench-and-network-forensics-lab#current-capabilities" target="_blank" rel="noopener noreferrer">Explore the source</a></div><div class="card pad"><h2>What comes next</h2><p class="sub">A secure, persistent, production-hosted customer portal needs hardened authentication, tenant isolation, reliable data storage, scheduled workers, authorization boundaries, and independent testing.</p><a class="action secondary" href="https://github.com/cabralisjota/web-security-workbench-and-network-forensics-lab/blob/main/PRODUCT_READINESS.md" target="_blank" rel="noopener noreferrer">Read the roadmap</a></div></div></section>
-</main>
-<footer class="footer"><div class="wrap">Web Security Workbench and Network Forensics Lab · Independent development prototype · <a href="https://github.com/cabralisjota/web-security-workbench-and-network-forensics-lab">Source and documentation</a><br>All locations, metrics, and security results in this public showcase are synthetic.</div></footer>
-<script>
-(()=>{'use strict';
-  const $=id=>document.getElementById(id);
-  const menuBtns=[...document.querySelectorAll('.dropbtn')];
-  function closeMenus(){menuBtns.forEach(b=>{b.setAttribute('aria-expanded','false');$(b.getAttribute('aria-controls')).classList.remove('open')})}
-  menuBtns.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const menu=$(b.getAttribute('aria-controls'));const opening=!menu.classList.contains('open');closeMenus();if(opening){menu.classList.add('open');b.setAttribute('aria-expanded','true')}}));
-  document.addEventListener('click',e=>{if(!e.target.closest('.dropdown'))closeMenus()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',closeMenus));
-  document.querySelectorAll('.modbtn').forEach(b=>b.addEventListener('click',()=>{const m=b.closest('.mod'),opening=!m.classList.contains('open');document.querySelectorAll('.mod').forEach(x=>{x.classList.remove('open');x.querySelector('.modbtn').setAttribute('aria-expanded','false')});if(opening){m.classList.add('open');b.setAttribute('aria-expanded','true')}}));
-  const data={"visitors": [["Toronto, Canada", 279.5, 110.3, "Demo visitors · 42 requests"], ["Vancouver, Canada", 158.1, 94.1, "Demo visitors · 14 requests"], ["New York, USA", 294.4, 118.4, "Demo visitors · 30 requests"], ["Mexico City, Mexico", 224.6, 179.4, "Demo visitors · 9 requests"], ["London, UK", 499.6, 87.7, "Demo visitors · 18 requests"], ["Stockholm, Sweden", 550.2, 65.4, "Demo visitors · 8 requests"], ["São Paulo, Brazil", 370.5, 303.5, "Demo visitors · 12 requests"], ["Cape Town, South Africa", 551.2, 332.0, "Demo visitors · 6 requests"], ["Singapore", 788.4, 231.9, "Demo visitors · 7 requests"], ["Tokyo, Japan", 888.0, 132.8, "Demo visitors · 19 requests"]], "flagged": [["Toronto, Canada", 279.5, 110.3, "Potential SQL injection indicator · 2 synthetic requests"], ["New York, USA", 294.4, 118.4, "Potential credential stuffing · 3 synthetic requests"], ["Frankfurt, Germany", 524.1, 91.7, "Potential authorization anomaly · 4 synthetic requests"], ["Warsaw, Poland", 558.6, 85.5, "Potential path traversal · 2 synthetic requests"], ["São Paulo, Brazil", 370.5, 303.5, "Potential rate-limit abuse · 3 synthetic requests"], ["Singapore", 788.4, 231.9, "Potential SSRF indicator · 1 synthetic request"], ["Sydney, Australia", 920.0, 333.1, "Potential HTML injection · 1 synthetic request"]]};
-  function draw(kind){const pins=$('pins');pins.replaceChildren();const groups=kind==='all'?['visitors','flagged']:[kind];
-    const entries=groups.flatMap(source=>data[source].map(row=>({source,row})));
-    entries.forEach(({source,row:[place,x,y,desc]})=>{
-      if(kind==='all' && data[source==='visitors'?'flagged':'visitors'].some(p=>p[0]===place)){
-        x += source==='visitors' ? -12 : 12;
+
+  <script>
+    (() => {
+      const root=document.getElementById('workbench-hybrid');
+      const visitors=[['Toronto, Canada',279.5,110.3,42],['Vancouver, Canada',158.1,94.1,14],['New York, USA',294.4,118.4,30],['Mexico City, Mexico',224.6,179.4,9],['London, UK',499.6,87.7,18],['Stockholm, Sweden',550.2,65.4,8],['São Paulo, Brazil',370.5,303.5,12],['Cape Town, South Africa',551.2,332,6],['Singapore',788.4,231.9,7],['Tokyo, Japan',888,132.8,19]];
+      const flags=[['Toronto, Canada',279.5,110.3,'SQL injection',2],['New York, USA',294.4,118.4,'Credential stuffing',3],['Frankfurt, Germany',524.1,91.7,'Authorization anomaly',4],['Warsaw, Poland',558.6,85.5,'Path traversal',2],['São Paulo, Brazil',370.5,303.5,'Rate-limit abuse',3],['Singapore',788.4,231.9,'SSRF',1],['Sydney, Australia',920,333.1,'HTML injection',1]];
+      const pins=root.querySelector('.wb-pins'),info=root.querySelector('.wb-map-detail'),frame=root.querySelector('.wb-map-frame'),layer=root.querySelector('.wb-map-layer'),queue=root.querySelector('.wb-queue-list');
+      let kind='all',selected=null,zoom=1,panX=0,panY=0,drag=null,dragMoved=false;
+      const pages=['overview','security','forensics','evidence'];
+      const routes={overview:'overview',traffic:'overview',security:'security',training:'security',sqli:'security',forensics:'forensics',evidence:'evidence',about:'evidence'};
+      function switchPage(name,{scroll=false}={}){
+        root.querySelectorAll('[data-screen]').forEach(p=>p.hidden=p.dataset.screen!==name);
+        root.querySelectorAll('[data-page]').forEach(t=>{
+          const active=t.dataset.page===name;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;
+        });
+        if(scroll)window.scrollTo({top:0,behavior:'auto'});
       }
-    const ns='http://www.w3.org/2000/svg',g=document.createElementNS(ns,'g');g.setAttribute('class','pin '+(source==='flagged'?'flagged':''));g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',place+' — '+desc);g.setAttribute('transform',`translate(${x} ${y})`);const c=document.createElementNS(ns,'circle');c.setAttribute('r','7');const ring=document.createElementNS(ns,'circle');ring.setAttribute('r','15');g.append(c,ring);const activate=()=>{$('mapinfo').textContent=`${place} — ${desc}. Fictional demonstration data.`};g.addEventListener('click',activate);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}});pins.appendChild(g)});$('mapinfo').textContent=`Showing ${kind==='all'?data.visitors.length+' fictional visitor and '+data.flagged.length+' flagged-request markers across '+new Set(entries.map(e=>e.row[0])).size+' locations':data[kind].length+' fictional '+(kind==='visitors'?'visitor':'flagged-request')+' locations'}. Select a marker for details.`;['all','visitors','flagged'].forEach(k=>{$(k).classList.toggle('active',k===kind);$(k).setAttribute('aria-pressed',String(k===kind))})}
-  ['all','visitors','flagged'].forEach(k=>$(k).addEventListener('click',()=>draw(k)));draw('all');
-  const mapSvg=$('traffic-svg');
-  let mapZoom=1,mapX=0,mapY=0,drag=null;
-  function updateView(){
-    const w=1000/mapZoom,h=460/mapZoom;
-    mapX=Math.min(1000-w,Math.max(0,mapX));mapY=Math.min(460-h,Math.max(0,mapY));
-    mapSvg.setAttribute('viewBox',[mapX,mapY,w,h].join(' '));
-    mapSvg.style.touchAction=mapZoom>1?'none':'pan-y';
-    $('zoom-level').textContent=mapZoom+'×';
-    $('zoom-out').disabled=mapZoom<=1;$('zoom-in').disabled=mapZoom>=4;
-  }
-  function changeZoom(z){
-    const cx=mapX+500/mapZoom,cy=mapY+230/mapZoom;
-    mapZoom=Math.min(4,Math.max(1,z));mapX=cx-500/mapZoom;mapY=cy-230/mapZoom;updateView();
-  }
-  $('zoom-in').addEventListener('click',()=>changeZoom(mapZoom+.5));
-  $('zoom-out').addEventListener('click',()=>changeZoom(mapZoom-.5));
-  $('zoom-reset').addEventListener('click',()=>{mapZoom=1;mapX=mapY=0;updateView()});
-  mapSvg.addEventListener('pointerdown',e=>{
-    if(mapZoom===1||e.target.closest('.pin'))return;
-    drag={x:e.clientX,y:e.clientY,mapX,mapY,id:e.pointerId};
-    mapSvg.setPointerCapture(e.pointerId);
-  });
-  mapSvg.addEventListener('pointermove',e=>{
-    if(!drag||drag.id!==e.pointerId)return;
-    const rect=mapSvg.getBoundingClientRect();
-    mapX=drag.mapX-(e.clientX-drag.x)*1000/mapZoom/rect.width;
-    mapY=drag.mapY-(e.clientY-drag.y)*460/mapZoom/rect.height;updateView();
-  });
-  ['pointerup','pointercancel','lostpointercapture'].forEach(name=>mapSvg.addEventListener(name,()=>drag=null));
-  updateView();
-  $('run').addEventListener('click',()=>{const b=$('run');b.disabled=true;$('progress').style.display='block';$('bar').style.width='15%';$('result').textContent='Preparing fictional training results…';let step=0;const stages=['Reviewing synthetic API authorization example…','Comparing synthetic SQLi control responses…','Summarizing synthetic CSRF remediation…'];function next(){if(step<stages.length){$('result').textContent=stages[step];$('bar').style.width=`${(step+1)*30}%`;step++;setTimeout(next,330)}else{$('bar').style.width='100%';$('result').innerHTML='<strong>Preview complete.</strong> 3 illustrative examples reviewed: BOLA, SQL injection, and CSRF. The vulnerable/fixed comparison is fictional and no live target was contacted. Suggested next step: verify authorization on every object access, parameterize SQL queries, and enforce CSRF protections.';b.disabled=false;setTimeout(()=>{$('progress').style.display='none'},500)}}next()});
-})();
-</script>
+      function openRoute(route,{push=false,scroll=false}={}){
+        if(!Object.prototype.hasOwnProperty.call(routes,route))route='overview';
+        switchPage(routes[route],{scroll});
+        if(push&&location.hash!=='#'+route)history.pushState(null,'','#'+route);
+        if(route==='sqli'){const d=root.querySelector('#wbh-sqli');d.open=true;d.querySelector('summary').focus();d.scrollIntoView({block:'nearest'});}
+        if(route==='training')root.querySelector('#training').scrollIntoView({block:'start'});
+      }
+      function applyHash(){openRoute(location.hash.slice(1)||'overview');}
+      root.querySelectorAll('[data-page]').forEach(b=>{
+        b.addEventListener('click',()=>openRoute(b.dataset.page,{push:true,scroll:true}));
+        b.addEventListener('keydown',e=>{
+          const i=pages.indexOf(b.dataset.page);
+          const k=e.key==='ArrowRight'?(i+1)%pages.length:e.key==='ArrowLeft'?(i+pages.length-1)%pages.length:e.key==='Home'?0:e.key==='End'?pages.length-1:null;
+          if(k!==null){e.preventDefault();openRoute(pages[k],{push:true});root.querySelector('[data-page="'+pages[k]+'"]').focus();}
+        });
+      });
+      root.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>openRoute(b.dataset.go,{push:true,scroll:true})));
+      root.querySelector('[data-open-sqli]').addEventListener('click',()=>openRoute('sqli',{push:true,scroll:true}));
+      window.addEventListener('popstate',applyHash);window.addEventListener('hashchange',applyHash);
+      function getCities(){
+        const cities=new Map();
+        if(kind!=='flagged')visitors.forEach(([name,x,y,n])=>cities.set(name,{name,x,y,visitor:n}));
+        if(kind!=='visitors')flags.forEach(([name,x,y,type,n])=>{const m=cities.get(name)||{name,x,y};m.flagged=n;m.type=type;cities.set(name,m)});
+        return cities;
+      }
+      function setTransform(){
+        const maxX=(zoom-1)*frame.clientWidth/2,maxY=(zoom-1)*frame.clientHeight/2;
+        panX=Math.max(-maxX,Math.min(maxX,panX));panY=Math.max(-maxY,Math.min(maxY,panY));
+        layer.style.transform='translate('+panX+'px,'+panY+'px) scale('+zoom+')';
+        frame.style.touchAction=zoom>1?'none':'pan-y';
+        root.querySelector('[data-zoom="-1"]').disabled=zoom<=1;
+        root.querySelector('[data-zoom="1"]').disabled=zoom>=4;
+        root.querySelector('[data-zoom="reset"]').textContent=zoom+'×';
+      }
+      function select(name,center=false){
+        selected=name;
+        const m=getCities().get(name);
+        if(!m){selected=null;return}
+        if(center&&zoom>1){panX=(.5-m.x/1000)*frame.clientWidth*zoom;panY=(.5-m.y/460)*frame.clientHeight*zoom;setTransform()}
+        info.textContent=m.name+' · '+[m.visitor?m.visitor+' visitor requests':null,m.flagged?m.flagged+' flagged requests — potential '+m.type:null].filter(Boolean).join(' · ')+'. Synthetic.';
+        pins.querySelectorAll('.wb-pin').forEach(b=>{b.classList.toggle('selected',b.dataset.city===name);b.setAttribute('aria-pressed',String(b.dataset.city===name))});
+        queue.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.city===name)));
+      }
+      function draw(){
+        const cities=getCities();pins.replaceChildren();
+        cities.forEach(m=>{
+          const b=document.createElement('button');b.type='button';b.className='wb-pin';b.dataset.city=m.name;b.style.left=(m.x/10)+'%';b.style.top=(m.y/4.6)+'%';
+          b.setAttribute('aria-label',m.name+': '+[m.visitor?m.visitor+' visitor requests':null,m.flagged?m.flagged+' potential '+m.type+' requests':null].filter(Boolean).join(', '));b.setAttribute('aria-pressed','false');
+          if(m.visitor)b.appendChild(document.createElement('i'));
+          if(m.flagged){const dot=document.createElement('i');dot.className='red';b.appendChild(dot)}
+          b.addEventListener('click',()=>{if(!dragMoved)select(m.name)});pins.appendChild(b);
+        });
+        root.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)));
+        if(selected&&cities.has(selected)){select(selected)}else{selected=null;queue.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));info.textContent=kind==='visitors'?'10 synthetic visitor locations. Select a point.':kind==='flagged'?'7 synthetic flagged locations. Select a point or an alert.':'13 synthetic locations. Select a glowing point or a potential flag.'}
+      }
+      flags.forEach(([name,x,y,type,n])=>{
+        const b=document.createElement('button');b.type='button';b.className='wb-event';b.dataset.city=name;b.setAttribute('aria-pressed','false');
+        const dot=document.createElement('i');dot.className='wb-dot red';dot.setAttribute('aria-hidden','true');
+        const copy=document.createElement('span'),title=document.createElement('b'),sub=document.createElement('small');title.textContent=type;sub.textContent=name;copy.append(title,sub);
+        const count=document.createElement('span');count.className='wb-count';count.textContent=n;count.setAttribute('aria-label',n+' flagged requests');b.append(dot,copy,count);
+        b.addEventListener('click',()=>{if(kind==='visitors'){kind='all';draw()}select(name,true)});
+        queue.appendChild(b);
+      });
+      const queueToggle=root.querySelector('.wb-queue-toggle');
+      queueToggle.addEventListener('click',()=>{const expanded=queue.classList.toggle('expanded');queueToggle.setAttribute('aria-expanded',String(expanded));queueToggle.textContent=expanded?'Show fewer locations ↑':'Show all 7 flagged locations ↓'});
+      root.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;draw()}));
+      root.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.zoom==='reset'){zoom=1;panX=panY=0}else{zoom=Math.min(4,Math.max(1,zoom+.5*Number(b.dataset.zoom)))}setTransform()}));
+      frame.addEventListener('pointerdown',e=>{dragMoved=false;if(zoom===1||e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,pX:panX,pY:panY};frame.setPointerCapture(e.pointerId);layer.style.transition='none'});
+      frame.addEventListener('pointermove',e=>{if(!drag)return;dragMoved=true;panX=drag.pX+e.clientX-drag.x;panY=drag.pY+e.clientY-drag.y;setTransform()});
+      function endDrag(){if(!drag)return;drag=null;layer.style.transition='';setTimeout(()=>dragMoved=false,0)}
+      frame.addEventListener('pointerup',endDrag);frame.addEventListener('pointercancel',endDrag);frame.addEventListener('lostpointercapture',endDrag);
+      const run=root.querySelector('#run'),progress=root.querySelector('#progress'),bar=root.querySelector('#bar'),result=root.querySelector('#result');
+      run.addEventListener('click',()=>{run.disabled=true;progress.hidden=false;bar.style.width='15%';result.textContent='Preparing fictional training results…';let i=0;const stages=['Reviewing synthetic API authorization example…','Comparing synthetic SQLi control responses…','Summarizing synthetic CSRF remediation…'];function next(){if(i<stages.length){result.textContent=stages[i];bar.style.width=((++i)*30)+'%';setTimeout(next,330)}else{bar.style.width='100%';result.textContent='Preview complete. Three illustrative examples reviewed: BOLA, SQLi and CSRF. The vulnerable/fixed comparison is fictional; no target was contacted. Suggested next step: verify object-level authorization, parameterize SQL queries and enforce CSRF protection.';run.disabled=false;setTimeout(()=>{progress.hidden=true},500)}}next()});
+      draw();setTransform();applyHash();
+    })();
+  </script>
+</div>
 </body>
 </html>

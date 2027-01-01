@@ -29,7 +29,7 @@ The public showcase includes a dedicated forensics section; local packet analysi
 - **SQL injection:** 16-case OWASP Python development subset; passive HTTP 0/5 indications, cooperative application-side 5/5 indications and 0/11 false positives. Cooperative target access is required, and held-out validation is pending. No automatic vulnerability confirmations.
 - **Detection engineering:** evidence contracts, triage states, false-positive analysis, frozen regression baselines and remediation verification.
 - **Network forensics:** PCAP investigation, Python/Scapy packet analysis, experimental offline IDS v2.0 and incident documentation. Public showcase presents these capabilities without collecting traffic.
-- **Public showcase:** synthetic traffic map, clickable SQLi development evidence, and dedicated Network Forensics Lab section.
+- **Public showcase:** map-first traffic intelligence with All traffic, Visitors and Flagged filters, pulsing synthetic markers, map zoom and analyst review queue; dedicated Security, Network Forensics and Evidence views, with SQLi benchmark details shown only when its module is opened. No live traffic collection.
 
 See the [detailed technical roadmap](PRODUCT_READINESS.md) and [network forensics documentation](forensics/README.md).
 
