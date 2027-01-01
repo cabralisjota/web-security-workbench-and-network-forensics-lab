@@ -173,6 +173,7 @@ Test results depend on the installed dependencies and the Android/Termux environ
 - Validated, scope-controlled API authorization testing using customer-provided staging accounts.
 - Held-out SQLi and API evaluation, broader diagnostic coverage, accuracy measurement, and remediation retests.
 - Independent security review, privacy controls, and pilot customer validation.
+- Elastic and Kibana API integration
 
 ## Repository purpose
 
